@@ -1,0 +1,104 @@
+/* وين — صفحات قانونية. ملف واحد يخدم الصفحتين.
+   الألوان من src/theme/palette.js حرفياً: brandRed #DA3743 · accent #FB575C
+   bg #121828 · bgLift #1B2237 · bgDeep #0C1120 · text #F2F5FF · muted #9AA6C4 */
+
+:root {
+  --brand: #DA3743;
+  --accent: #FB575C;
+  --bg: #121828;
+  --lift: #1B2237;
+  --deep: #0C1120;
+  --text: #F2F5FF;
+  --muted: #9AA6C4;
+  --border: #2A3350;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  direction: rtl;
+  text-align: right;
+}
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 72px; }
+
+header { padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+
+.mark {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--text);
+}
+.mark svg { width: 34px; height: 34px; display: block; }
+.mark b { font-size: 22px; letter-spacing: -0.3px; }
+
+h1 { font-size: 27px; line-height: 1.35; margin: 22px 0 6px; }
+h2 { font-size: 19px; margin: 34px 0 10px; color: var(--text); }
+h2::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: 10px; vertical-align: middle; }
+
+p, li { color: var(--text); }
+.muted { color: var(--muted); }
+
+.stamp { color: var(--muted); font-size: 13.5px; margin: 0; }
+
+.tldr {
+  background: var(--lift);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 24px 0 8px;
+}
+.tldr p { margin: 0 0 10px; }
+.tldr p:last-child { margin-bottom: 0; }
+.tldr strong { color: var(--accent); }
+
+ul { padding-inline-start: 0; padding-inline-end: 22px; margin: 10px 0; }
+li { margin-bottom: 8px; }
+
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.5px; }
+th, td { text-align: right; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+
+a { color: var(--accent); }
+
+.no {
+  background: var(--deep);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 14px 0;
+}
+.no ul { margin: 0; }
+.no li { color: var(--muted); }
+.no li strong { color: var(--text); }
+
+footer {
+  margin-top: 48px; padding-top: 22px;
+  border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 14px;
+}
+footer a { margin-inline-end: 18px; }
+
+@media (max-width: 480px) {
+  .wrap { padding: 24px 16px 56px; }
+  h1 { font-size: 23px; }
+  body { font-size: 15.5px; }
+}
+
+/* نائب مكان يجب ملؤه قبل النشر — أحمر صارخ عمداً حتى لا يُرفع بالغلط. */
+.todo {
+  background: #DA3743; color: #fff; padding: 1px 8px; border-radius: 6px;
+  font-weight: 700; white-space: nowrap; display: inline-block;
+}
+.warnbox {
+  background: rgba(218,55,67,.12); border: 1px solid #DA3743;
+  border-radius: 14px; padding: 16px 20px; margin: 22px 0;
+}
+.warnbox b { color: #FF8A90; }
